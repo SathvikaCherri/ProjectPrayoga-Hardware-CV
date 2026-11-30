@@ -1,0 +1,25 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: prayogacv-backend
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_PATH: /models/auto_avsr_vsr.pth
+      DEVICE: cpu
+      DEFAULT_LANGUAGE: en
+    volumes:
+      - ./models:/models:ro
+      - ./data:/data
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: prayogacv-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
